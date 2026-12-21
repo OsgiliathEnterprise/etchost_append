@@ -3,6 +3,7 @@
 .cache
 build
 .tox
+.ansible
 dist
 .poetry
 molecule/default/tests/__pycache__
