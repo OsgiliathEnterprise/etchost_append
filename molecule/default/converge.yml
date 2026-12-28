@@ -3,13 +3,13 @@
   hosts: all
   vars:
     hosts_entries:
-      - name: idm.osgiliath.test
+      - name: idm.{{ lookup('env', 'MOLECULE_DOMAIN') | default('etchost.test', true) }}
         ip: 192.168.122.1
         replace: true
-      - name: infra.osgiliath.test
+      - name: infra.{{ lookup('env', 'MOLECULE_DOMAIN') | default('etchost.test', true) }}
         ip: 192.168.122.2
         replace: true
-      - name: poc.osgiliath.test
+      - name: poc.{{ lookup('env', 'MOLECULE_DOMAIN') | default('etchost.test', true) }}
         ip: 192.168.122.2
   roles:
     - role: tcharl.etchost_append

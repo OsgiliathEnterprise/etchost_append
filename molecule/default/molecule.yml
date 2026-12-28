@@ -4,6 +4,7 @@ dependency:
   options:
     role-file: requirements.yml
     requirements-file: requirements-collections.yml
+    no-deps: true
 driver:
   name: vagrant
   # Molecule does not merge lists: override with the full option set.
@@ -21,7 +22,7 @@ driver:
   provider:
     name: virtualbox
 platforms:
-  - name: dns.osgiliath.test
+  - name: dns.${MOLECULE_DOMAIN:-etchost.test}
     box: ${TESTBOX:-generic/fedora39}
     provider_options:
       cpus: 2
