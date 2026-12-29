@@ -1,0 +1,37 @@
+= Static `/etc/hosts` Entries (`tcharl.etchost_append`)
+:description: Add deterministic static IP and hostname mappings to /etc/hosts for local resolution, bootstrap overrides, and optional day-2 host configuration.
+:keywords: ansible etc hosts, static hostname resolution, hosts_entries, tcharl.etchost_append
+
+[.lead]
+include::partial$pitch.adoc[]
+
+== Why — Value & Lifecycle Position
+
+Use this optional day-2 role (step 3.3) when a machine needs a static hosts-file override, such as a bootstrap address or an explicit local mapping. It complements xref:hostname::index.adoc[Fleet Hostnames] rather than replacing authoritative xref:nameserver::index.adoc[internal DNS and PTR records].
+
+* Rationale: xref:why/explanation/static-hosts-before-dns.adoc[Why Static Host Entries Are Useful].
+
+== What — Illustrated Architecture
+
+image::architecture.svg[tcharl.etchost_append hosts_entries to /etc/hosts reconciliation flow]
+
+The role reads each `hosts_entries` item, optionally removes stale mappings when `replace: true`, reconciles the IP line with `ansible.builtin.lineinfile`, and inserts a new mapping when the IP is absent. See xref:what/explanation/idempotent-hosts-reconciliation.adoc[Idempotent Hosts Reconciliation].
+
+== How — Quick Usage & Configuration
+
+[source,yaml]
+----
+- name: Apply static host entries
+  hosts: all
+  vars:
+    hosts_entries:
+      - name: idm.internal.osgiliath.net
+        ip: 192.168.1.140
+        replace: true
+  roles:
+    - role: tcharl.etchost_append
+----
+
+* Admin guide: xref:how/how-to/configure-static-host-entries-admin.adoc[Configure Static Host Entries]
+* Input reference: xref:how/reference/role-variables.adoc[Role Variables Reference]
+* Full index: xref:toc.adoc[Fragment Table of Contents]

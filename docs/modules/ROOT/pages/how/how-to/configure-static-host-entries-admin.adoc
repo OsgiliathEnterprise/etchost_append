@@ -1,0 +1,55 @@
+= Configure Static Host Entries
+:page-persona: admin
+:description: How to declare hosts_entries static IP and hostname mappings, converge tcharl.etchost_append with appropriate privileges, and verify /etc/hosts resolution.
+:keywords: configure etc hosts ansible, hosts_entries replace, verify getent hosts, tcharl.etchost_append
+
+[.lead]
+This administrator guide shows how to declare static host mappings and converge `tcharl.etchost_append` without disturbing unrelated `/etc/hosts` content.
+
+== Prerequisites
+
+* The target hosts are reachable over SSH with sufficient `become` privileges to modify `/etc/hosts`.
+* Each entry has a canonical `name` and the intended IPv4 `ip` address.
+* You have decided whether `replace: true` should remove stale mappings for that hostname.
+
+== Steps
+
+=== 1. Declare `hosts_entries`
+
+Set the list at play or role-variable level:
+
+[source,yaml]
+----
+hosts_entries:
+  - name: idm.internal.osgiliath.net
+    ip: 192.168.1.140
+    replace: true
+  - name: node1.internal.osgiliath.net
+    ip: 192.168.1.141
+----
+
+[NOTE]
+====
+`replace` defaults to `false`. Enable it only when stale mappings for the same hostname should be removed.
+====
+
+=== 2. Converge the Role
+
+From `ansible/`, run the applicable playbook with your inventory and privilege options:
+
+[source,bash]
+----
+ansible-playbook -i inventories/configure-vms osgiliath-configure.yml --vault-password-file .vault_pass.txt -K
+----
+
+== Verification
+
+Confirm that each name resolves to the requested address and inspect the resulting entry:
+
+[source,bash]
+----
+getent hosts idm.internal.osgiliath.net
+grep 'idm.internal.osgiliath.net' /etc/hosts
+----
+
+A second convergence should leave the mapping unchanged when the requested IP and hostname already agree.

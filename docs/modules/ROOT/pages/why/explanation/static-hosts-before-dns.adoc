@@ -1,0 +1,17 @@
+= Why Static Host Entries Are Useful
+:description: Understand when static /etc/hosts mappings provide deterministic local resolution before DNS or as explicit bootstrap and override entries.
+:keywords: etc hosts before dns, static name resolution, bootstrap override, tcharl.etchost_append
+
+[.lead]
+Internal DNS becomes authoritative only after FreeIPA and the nameserver role are running. During bootstrap, recovery, or a targeted override, a static `/etc/hosts` entry gives a machine an immediate, deterministic answer without changing that authoritative zone.
+
+== Use Static Entries Deliberately
+
+* **Bootstrap before DNS:** Resolve a small set of infrastructure names while FreeIPA and internal DNS are not yet available.
+* **Explicit override:** Map a hostname to a known IP when local policy requires a fixed answer.
+* **Day-2 maintenance:** Add or adjust a static mapping without rewriting the authoritative FreeIPA DNS records.
+
+[NOTE]
+====
+Static entries can mask DNS changes. Prefer xref:nameserver::index.adoc[internal DNS and PTR records] for the normal fleet-wide naming system, and use this role for narrowly scoped exceptions.
+====

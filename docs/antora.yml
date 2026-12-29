@@ -1,0 +1,11 @@
+name: etchost-append
+title: Static Host Entries
+version: ~
+nav:
+  - modules/ROOT/nav.adoc
+asciidoc:
+  attributes:
+    page-story-phase: optional
+    page-story-order: '42'
+    page-story-step: '3.3'
+    page-role-name: tcharl.etchost_append

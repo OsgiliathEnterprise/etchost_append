@@ -1,0 +1,9 @@
+* xref:index.adoc[Overview (Why · What · How)]
+* xref:toc.adoc[Table of Contents]
+* Why
+** xref:why/explanation/static-hosts-before-dns.adoc[Why Static Host Entries Are Useful]
+* What
+** xref:what/explanation/idempotent-hosts-reconciliation.adoc[Idempotent Hosts Reconciliation]
+* How
+** xref:how/how-to/configure-static-host-entries-admin.adoc[Configure Static Host Entries (Admin)]
+** xref:how/reference/role-variables.adoc[Role Variables Reference]

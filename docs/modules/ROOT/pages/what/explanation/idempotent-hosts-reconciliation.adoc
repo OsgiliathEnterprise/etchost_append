@@ -1,0 +1,15 @@
+= Idempotent Hosts Reconciliation Architecture
+:description: Trace how tcharl.etchost_append optionally replaces stale entries, reconciles IP lines, and inserts missing static hosts mappings idempotently.
+:keywords: ansible lineinfile etc hosts, idempotent hosts file, replace true, tcharl.etchost_append
+
+[.lead]
+`tcharl.etchost_append` processes `hosts_entries` through `tasks/host_entries.yml` and `tasks/host.yml`, converging each requested hostname and IP while preserving unrelated content in `/etc/hosts`.
+
+image::architecture.svg[tcharl.etchost_append reconciliation pipeline]
+
+== Reconciliation Stages
+
+1. **Optional stale-entry removal:** With `replace: true`, the role uses `ansible.builtin.replace` to remove matching stale hostname mappings while avoiding lines already mapped to the requested IP.
+2. **IP-line reconciliation:** `ansible.builtin.lineinfile` ensures the requested IP line contains the hostname, retaining other hostnames already associated with that IP.
+3. **Missing-IP insertion:** After reading `/etc/hosts` with `ansible.builtin.slurp`, the role inserts `<ip> <hostname>` at the beginning of the file when that IP has no entry. The final insertion is skipped for container virtualization targets.
+4. **File ownership and verification:** File edits use elevated privileges and set `root:root` ownership with mode `0644`; operators can verify resolution with `getent hosts`.

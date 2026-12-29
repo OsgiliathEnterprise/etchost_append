@@ -1,0 +1,29 @@
+= Role Variables Reference (`tcharl.etchost_append`)
+:description: Reference for tcharl.etchost_append hosts_entries input, entry fields, defaults, and the absence of role-specific defaults/main.yml variables.
+
+[.lead]
+`tcharl.etchost_append` has no role-specific `defaults/main.yml`. Its task input is `hosts_entries`, read by `tasks/host_entries.yml` and defaulting to an empty list in the task loop.
+
+// BEGIN AUTO-GENERATED: variables:tcharl.etchost_append -- do not edit between markers
+_No role-specific `defaults/main.yml` variables are declared directly in `tcharl.etchost_append`._
+// END AUTO-GENERATED
+
+== Task Input
+
+[cols="2,2,3",options="header"]
+|===
+|Variable |Default |Comment
+
+|`hosts_entries` |`[]` |List of static hostname/IP mappings processed by `tasks/host_entries.yml`.
+|===
+
+== Entry Fields
+
+[cols="2,1,3",options="header"]
+|===
+|Field |Required |Comment
+
+|`name` |Yes |Hostname to add to `/etc/hosts`.
+|`ip` |Yes |IPv4 address associated with the hostname.
+|`replace` |No |When true, remove stale mappings for the hostname before reconciliation; defaults to false.
+|===

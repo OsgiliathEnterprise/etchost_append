@@ -1,0 +1,1 @@
+Adds static IP/hostname mappings to `/etc/hosts` on any inventory host that needs explicit local resolution. The added value is deterministic name resolution for bootstrap or override scenarios without waiting for internal DNS or changing the authoritative FreeIPA zone.

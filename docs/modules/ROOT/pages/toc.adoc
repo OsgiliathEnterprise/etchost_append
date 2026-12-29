@@ -1,0 +1,18 @@
+= Table of Contents — Static Host Entries
+:description: Complete Diataxis index for the tcharl.etchost_append Antora documentation fragment.
+
+[.lead]
+Browse all documentation articles for `tcharl.etchost_append` organized by **Why**, **What**, and **How**.
+
+== Why — Value & Rationale
+
+* **Explanation:** xref:why/explanation/static-hosts-before-dns.adoc[Why Static Host Entries Are Useful]
+
+== What — Architecture
+
+* **Explanation:** xref:what/explanation/idempotent-hosts-reconciliation.adoc[Idempotent Hosts Reconciliation Architecture]
+
+== How — Operations & Reference
+
+* **How-To Guide (Admin):** xref:how/how-to/configure-static-host-entries-admin.adoc[Configure Static Host Entries]
+* **Reference:** xref:how/reference/role-variables.adoc[Role Variables Reference]
